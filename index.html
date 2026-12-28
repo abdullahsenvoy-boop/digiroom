@@ -17,7 +17,7 @@ const cekAd=()=>c.dnd?'Kapı ve DND ışığı':c.ikram?'İkram setup':AD[c.i];
 const esc=s=>String(s).replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';');
 const msg=t=>$('m').textContent=t||'';
 // Apps Script web uygulaması linkinizi (/exec ile biten) tırnak içine yapıştırın.
-const API='LINKI_BURAYA_YAPISTIRIN';
+const API='https://script.google.com/macros/s/AKfycbz66OTxl2Fb_ABRTSdia0FyIxJ1c8zNLKOrz2huy6vL0u2I0iofSIPhUpNLojB1oyt3/exec';
 const srv=(fn,ok,fail,...a)=>fetch(API,{method:'POST',body:JSON.stringify({fn,a})}).then(r=>r.json())
 .then(r=>{if(r.hata)throw new Error(r.hata);ok(r.ok)}).catch(e=>{msg(e instanceof TypeError?'Bağlantı yok. Tekrar deneyin.':e.message);fail&&fail()});
 let akis=null;
