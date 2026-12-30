@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DigiRoom</title>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DigiRoom</title><link rel="icon" sizes="512x512" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>body{font:17px system-ui,sans-serif;max-width:560px;margin:auto;padding:14px}
 button,input,label.f{font:inherit;display:block;box-sizing:border-box;width:100%;padding:14px;margin:8px 0;border:1px solid #999;border-radius:8px;text-align:center}
 .a{background:#0b6e69;color:#fff}.r{background:#c4262e;color:#fff}.g{background:#1d7a3a;color:#fff}img{max-width:100%}
@@ -25,7 +25,7 @@ const dur=()=>{if(akis){akis.getTracks().forEach(t=>t.stop());akis=null}};
 // Görünüm ayarları: yalnızca bilinen değerler uygulanır.
 const PALET=[['#383e42','Antrasit gri'],['#f57c00','Turuncu'],['#0b6e69','Petrol'],['#1d7a3a','Yeşil'],['#c4262e','Kırmızı'],['#1f3a68','Lacivert'],['#eef2f1','Açık gri'],['#ffffff','Beyaz'],['#000000','Siyah'],['#ffbf00','Amber'],['#b87333','Bakır']];
 const EKRAN={zemin:['Arka plan rengi','#ffffff'],yazi:['Yazı rengi','#14302f']};
-const DUGME={tamam:['Tamamlanan odalar','#tk','#1d7a3a'],oku:['Numarayı kameradan oku','#oc','#eef2f1'],pinKutu:['PIN kutusu','input#p','#eef2f1'],odaKutu:['Oda numarası kutusu','input#o','#eef2f1'],tarihKutu:['Tarih kutusu','input#t','#eef2f1'],araKutu:['Oda arama kutusu','input#s','#eef2f1'],giris:['Giriş yap','#b','#0b6e69'],musait:['MÜSAİT','#g','#1d7a3a'],dnd:['DND','#r','#c4262e'],panel:['Panel','#y','#eef2f1'],odalar:['Oda listesi','[data-o]:not(.r)','#eef2f1'],yenile:['Listeyi yenile','#yn','#eef2f1'],cek:['Fotoğraf çek','button#s','#0b6e69'],kullan:['Fotoğrafı kullan','#k','#0b6e69'],tekrar:['Tekrar çek / Tekrar gönder','button#t','#eef2f1'],vazgec:['Vazgeç','#z','#eef2f1'],ikramVar:['İkramlık var','#iv','#c4262e'],ikramYok:['İkramlık yok','#iy','#1d7a3a'],geri:['Geri','#geri','#eef2f1'],gorunum:['Görünüm','#gr','#eef2f1'],gecmis:['Oda geçmişi','#ge','#0b6e69'],ac:['Fotoğrafı aç','[data-f],[data-g]','#eef2f1'],kaydet:['Kaydet','#kg','#0b6e69'],varsayilan:['Varsayılana dön','#vd','#eef2f1'],cikis:['Çıkış','#ck','#eef2f1']};
+const DUGME={tamam:['Tamamlanan odalar','#tk','#1d7a3a'],oku:['Numarayı kameradan oku','#oc','#eef2f1'],pinKutu:['PIN kutusu','input#p','#eef2f1'],odaKutu:['Oda numarası kutusu','input#o','#eef2f1'],tarihKutu:['Tarih kutusu','input#t','#eef2f1'],araKutu:['Oda arama kutusu','input#s','#eef2f1'],giris:['Giriş yap','#b','#0b6e69'],musait:['MÜSAİT','#g','#1d7a3a'],dnd:['DND','#r','#c4262e'],panel:['Panel','#y','#eef2f1'],odalar:['Oda listesi','[data-o]:not(.r)','#eef2f1'],yenile:['Listeyi yenile','#yn,#yl','#eef2f1'],cek:['Fotoğraf çek','button#s','#0b6e69'],kullan:['Fotoğrafı kullan','#k','#0b6e69'],tekrar:['Tekrar çek / Tekrar gönder','button#t','#eef2f1'],vazgec:['Vazgeç','#z','#eef2f1'],ikramVar:['İkramlık var','#iv','#c4262e'],ikramYok:['İkramlık yok','#iy','#1d7a3a'],geri:['Geri','#geri','#eef2f1'],gorunum:['Görünüm','#gr','#eef2f1'],gecmis:['Oda geçmişi','#ge','#0b6e69'],ac:['Fotoğrafı aç','[data-f],[data-g]','#eef2f1'],kaydet:['Kaydet','#kg','#0b6e69'],varsayilan:['Varsayılana dön','#vd','#eef2f1'],cikis:['Çıkış','#ck','#eef2f1']};
 const SEC={font:['Yazı tipi',[['system-ui','Standart'],['Arial','Arial'],['Verdana','Verdana'],['Georgia','Georgia'],['Trebuchet MS','Trebuchet'],['Courier New','Daktilo']]],boyut:['Yazı boyutu',[['15','Küçük'],['17','Normal'],['19','Büyük'],['21','Çok büyük']]],kalin:['Harf kalınlığı',[['300','İnce'],['400','Normal'],['600','Kalınca'],['700','Kalın']]]};
 const stil=document.head.appendChild(document.createElement('style'));
 let ayar={};
@@ -75,13 +75,13 @@ if(!el.isConnected){s.getTracks().forEach(t=>t.stop());return}akis=s;el.srcObjec
 }).catch(()=>msg('Kamera açılamadı. Numarayı elle yazın.'))}
 function login(){v.innerHTML='<input id="p" type="password" inputmode="numeric" placeholder="PIN"><button class="a" id="b">Giriş yap</button>';
 $('b').onclick=()=>{msg('Bekleyin…');const p=$('p').value;srv('giris',r=>{pin=p;u=r;msg();oda()},null,p)}}
-function oda(){dur();c=null;v.innerHTML=`<p>${esc(u.isim)}</p><input id="o" inputmode="numeric" placeholder="Oda numarası"><button id="oc">📷 Numarayı kameradan oku</button><div id="kam"></div><button class="g" id="g">MÜSAİT</button><button class="r" id="r">DND</button>`+(u.yonetici?'<button id="y">Panel</button>':'');
+function oda(){dur();c=null;v.innerHTML=`<p>${esc(u.isim)}</p><input id="o" inputmode="numeric" placeholder="Oda numarası"><button id="oc">📷 Numarayı kameradan oku</button><div id="kam"></div><button class="g" id="g">MÜSAİT</button><button class="r" id="r">DND</button>`+(u.yonetici?'<button id="y">Panel</button>':'')+'<button id="ck">Çıkış</button>';$('ck').onclick=()=>{dur();pin='';u=null;bek=new Set();msg();login()};
 v.insertAdjacentHTML('beforeend','<div id="od"></div>');const kutu=$('od');
-srv('odalarim',a=>{if(!kutu.isConnected)return;bek=new Set(a.filter(o=>o.ikram).map(o=>o.oda));kutu.innerHTML=`<p><b>${u.gorev==='İkram'?'İkram bekleyen odalar':'Tekrar uğranacak / kalan odalar'}: ${a.length}</b></p>`+a.map(o=>`<button data-o="${esc(o.oda)}"${o.dnd?' class="r"':''}>${esc(o.oda)}${o.ikram&&u.gorev==='İkisi'?' (ikram)':''}${o.dnd?' (DND, tekrar uğra)':''}</button>`).join('');
+const sade=u.yonetici&&u.gorev!=='İkisi';sade||srv('odalarim',a=>{if(!kutu.isConnected)return;bek=new Set(a.filter(o=>o.ikram).map(o=>o.oda));kutu.innerHTML=`<p><b>${u.gorev==='İkram'?'İkram bekleyen odalar':'Tekrar uğranacak / kalan odalar'}: ${a.length}</b></p>`+a.map(o=>`<button data-o="${esc(o.oda)}"${o.dnd?' class="r"':''}>${esc(o.oda)}${o.ikram&&u.gorev==='İkisi'?' (ikram)':''}${o.dnd?' (DND, tekrar uğra)':''}</button>`).join('');
 kutu.insertAdjacentHTML('beforeend','<button id="yn">Listeyi yenile</button>');$('yn').onclick=oda;
 kutu.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{$('o').value=b.dataset.o;scrollTo(0,0)})},null,pin);
 v.insertAdjacentHTML('beforeend','<div id="tm"></div>');const tm=$('tm');
-srv('tamamlananlarim',a=>{if(!tm.isConnected)return;tm.innerHTML=`<button class="g" id="tk">Tamamlanan odalar</button><div id="tl" hidden>${a.map(x=>`<span>${esc(x.oda)}${x.bekliyor?'<br><small>ikram bekliyor</small>':''}</span>`).join('')||'<p>Henüz tamamlanan oda yok.</p>'}</div>`;$('tk').onclick=()=>{$('tl').hidden=!$('tl').hidden}},null,pin);
+sade||srv('tamamlananlarim',a=>{if(!tm.isConnected)return;tm.innerHTML=`<button class="g" id="tk">Tamamlanan odalar</button><div id="tl" hidden>${a.map(x=>`<span>${esc(x.oda)}${x.bekliyor?'<br><small>ikram bekliyor</small>':''}</span>`).join('')||'<p>Henüz tamamlanan oda yok.</p>'}</div>`;$('tk').onclick=()=>{$('tl').hidden=!$('tl').hidden}},null,pin);
 const bas=dnd=>{const o=$('o').value.trim();if(!/^[A-Za-z0-9-]{1,8}$/.test(o))return msg('Geçerli bir oda numarası girin.');
 c={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),oda:o,dnd,ikram:u.gorev==='İkram'||bek.has(o),tip:dnd?'dnd':u.gorev==='İkram'||bek.has(o)?'ikram':'',foto:[],i:0,bilgi:''};msg();cek();
 if(!dnd){const k=c;srv('odaBilgi',t=>{k.bilgi=t;if(c===k&&k.ikram&&$('bi'))$('bi').textContent=t},null,pin,o)}};
@@ -100,7 +100,7 @@ $('iv').onclick=()=>{c.tip='bekliyor';gonder()};$('iy').onclick=()=>{c.tip='yok'
 function gonder(){dur();v.innerHTML='<p>Gönderiliyor, sayfayı kapatmayın…</p>';msg();const k=c;
 srv('kaydet',()=>{oda();msg('Oda '+k.oda+' kaydedildi.')},()=>{v.innerHTML='<button class="a" id="t">Tekrar gönder</button>';$('t').onclick=gonder},pin,{id:k.id,oda:k.oda,tip:k.tip,foto:k.foto})}
 function panel(){const bugun=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
-v.innerHTML=`<button id="geri">Geri</button><button id="gr">Görünüm</button><input type="date" id="t" value="${bugun}"><input id="s" placeholder="Oda numarası ara"><button id="ge" class="a">Oda geçmişi (7 gün)</button><div id="gl"></div><p id="gn"></p><div id="l"></div>`;const resim={};let tamAcik=false;
+v.innerHTML=`<button id="geri">Geri</button><button id="gr">Görünüm</button><button id="yl">Listeyi yenile</button><input type="date" id="t" value="${bugun}"><input id="s" placeholder="Oda numarası ara"><button id="ge" class="a">Oda geçmişi (7 gün)</button><div id="gl"></div><p id="gn"></p><div id="l"></div>`;const resim={};let tamAcik=false;
 $('geri').onclick=oda;$('gr').onclick=gorunumEkrani;let d;
 const ciz=()=>{if(!d||!$('l'))return;const q=$('s').value.toLocaleLowerCase('tr');
 const acik=$('l').querySelector('details')?.open;
@@ -114,6 +114,7 @@ $('l').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{b.textContent='Yü
 const yukle=()=>{d=null;$('l').textContent='Yükleniyor…';const t=$('t').value;srv('panel',r=>{if($('t')&&$('t').value===t){d=r;msg();ciz()}},null,pin,t)};
 const kutu=$('l');
 const yenile=()=>{const t=$('t').value;srv('panel',r=>{if(!kutu.isConnected||$('t').value!==t)return;msg();$('gn').textContent='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR');if(JSON.stringify(r)!==JSON.stringify(d)){d=r;ciz()}},null,pin,t)};
+$('yl').onclick=yenile;
 const sayac=setInterval(()=>{if(!kutu.isConnected)return clearInterval(sayac);yenile()},60000);
 $('ge').onclick=()=>{const o=$('s').value.trim(),gl=$('gl');if(!o)return msg('Önce oda numarasını yazın.');msg();
 srv('gecmis',a=>{if(!gl.isConnected)return;gl.innerHTML=`<h3>Oda ${esc(o)} geçmişi</h3>`+(birlestir(a).map(k=>`<div class="k"><b>${esc(k.durum)}</b><br>${esc(k.isim)}, ${esc(k.saat)}<br>${ek(k)}${k.foto.map((id,i)=>`<p><b>${k.et[i]}</b></p><button data-g="${esc(id)}">Fotoğrafı aç</button>`).join('')}</div>`).join('')||'<p>Bu oda için kayıt yok.</p>');
