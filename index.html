@@ -100,7 +100,7 @@ $('iv').onclick=()=>{c.tip='bekliyor';gonder()};$('iy').onclick=()=>{c.tip='yok'
 function gonder(){dur();v.innerHTML='<p>Gönderiliyor, sayfayı kapatmayın…</p>';msg();const k=c;
 srv('kaydet',()=>{oda();msg('Oda '+k.oda+' kaydedildi.')},()=>{v.innerHTML='<button class="a" id="t">Tekrar gönder</button>';$('t').onclick=gonder},pin,{id:k.id,oda:k.oda,tip:k.tip,foto:k.foto})}
 function panel(){const bugun=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
-v.innerHTML=`<button id="geri">Geri</button><button id="gr">Görünüm</button><input type="date" id="t" value="${bugun}"><input id="s" placeholder="Oda numarası ara"><button id="ge" class="a">Oda geçmişi (10 gün)</button><div id="gl"></div><p id="gn"></p><div id="l"></div>`;const resim={};let tamAcik=false;
+v.innerHTML=`<button id="geri">Geri</button><button id="gr">Görünüm</button><input type="date" id="t" value="${bugun}"><input id="s" placeholder="Oda numarası ara"><button id="ge" class="a">Oda geçmişi (7 gün)</button><div id="gl"></div><p id="gn"></p><div id="l"></div>`;const resim={};let tamAcik=false;
 $('geri').onclick=oda;$('gr').onclick=gorunumEkrani;let d;
 const ciz=()=>{if(!d||!$('l'))return;const q=$('s').value.toLocaleLowerCase('tr');
 const acik=$('l').querySelector('details')?.open;
